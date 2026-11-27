@@ -1,0 +1,223 @@
+{
+  "modules": [
+    {
+      "name": "Item Quantity",
+      "notes": "Fictional requirements. AC-01 is confirmed for the demo model. Q-01 blocks the AC-02 draft. The map records design only.",
+      "scenarios": [
+        {
+          "name": "Normal Flow",
+          "cases": [
+            {
+              "id": "QTY_003",
+              "title": "Quantity 2 within range → Submit save → Save and reopen with quantity 2",
+              "priority": "P0",
+              "source": "AC-01 · BND-03 · Fictional quantity rule §1",
+              "preconditions": [
+                "Start each run with an independent in-memory record."
+              ],
+              "data": [
+                "DATA-03: record=demo-quantity-03, initial_quantity=1, submitted_quantity=2"
+              ],
+              "steps": [
+                "Prepare record demo-quantity-03 with saved quantity 1.",
+                "Submit integer 2 to the demo model.",
+                "Read the current quantity of demo-quantity-03."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "The model returns saved for the submitted quantity."
+                },
+                {
+                  "kind": "normal",
+                  "text": "Reading the record after submission returns quantity 2."
+                }
+              ],
+              "labels": [
+                "Technique: BVA",
+                "Mode: Offline model"
+              ],
+              "cleanup": [
+                "Discard the independent in-memory record."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Boundary Scenarios",
+          "cases": [
+            {
+              "id": "QTY_001",
+              "title": "Quantity 0 below minimum → Submit save → Reject 0 and retain quantity 2",
+              "priority": "P1",
+              "source": "AC-01 · BND-01 · Fictional quantity rule §1",
+              "preconditions": [
+                "Start each run with an independent in-memory record."
+              ],
+              "data": [
+                "DATA-01: record=demo-quantity-01, initial_quantity=2, submitted_quantity=0"
+              ],
+              "steps": [
+                "Prepare record demo-quantity-01 with saved quantity 2.",
+                "Submit integer 0 to the demo model.",
+                "Read the current quantity of demo-quantity-01."
+              ],
+              "expected": [
+                {
+                  "kind": "error",
+                  "text": "The model returns rejected for the submitted quantity."
+                },
+                {
+                  "kind": "normal",
+                  "text": "Reading the record after submission returns quantity 2."
+                }
+              ],
+              "labels": [
+                "Technique: BVA",
+                "Mode: Offline model"
+              ],
+              "cleanup": [
+                "Discard the independent in-memory record."
+              ]
+            },
+            {
+              "id": "QTY_002",
+              "title": "Quantity 1 at minimum → Submit save → Save and reopen with quantity 1",
+              "priority": "P0",
+              "source": "AC-01 · BND-02 · Fictional quantity rule §1",
+              "preconditions": [
+                "Start each run with an independent in-memory record."
+              ],
+              "data": [
+                "DATA-02: record=demo-quantity-02, initial_quantity=2, submitted_quantity=1"
+              ],
+              "steps": [
+                "Prepare record demo-quantity-02 with saved quantity 2.",
+                "Submit integer 1 to the demo model.",
+                "Read the current quantity of demo-quantity-02."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "The model returns saved for the submitted quantity."
+                },
+                {
+                  "kind": "normal",
+                  "text": "Reading the record after submission returns quantity 1."
+                }
+              ],
+              "labels": [
+                "Technique: BVA",
+                "Mode: Offline model"
+              ],
+              "cleanup": [
+                "Discard the independent in-memory record."
+              ]
+            },
+            {
+              "id": "QTY_004",
+              "title": "Quantity 3 at maximum → Submit save → Save and reopen with quantity 3",
+              "priority": "P0",
+              "source": "AC-01 · BND-04 · Fictional quantity rule §1",
+              "preconditions": [
+                "Start each run with an independent in-memory record."
+              ],
+              "data": [
+                "DATA-04: record=demo-quantity-04, initial_quantity=2, submitted_quantity=3"
+              ],
+              "steps": [
+                "Prepare record demo-quantity-04 with saved quantity 2.",
+                "Submit integer 3 to the demo model.",
+                "Read the current quantity of demo-quantity-04."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "The model returns saved for the submitted quantity."
+                },
+                {
+                  "kind": "normal",
+                  "text": "Reading the record after submission returns quantity 3."
+                }
+              ],
+              "labels": [
+                "Technique: BVA",
+                "Mode: Offline model"
+              ],
+              "cleanup": [
+                "Discard the independent in-memory record."
+              ]
+            },
+            {
+              "id": "QTY_005",
+              "title": "Quantity 4 above maximum → Submit save → Reject 4 and retain quantity 2",
+              "priority": "P1",
+              "source": "AC-01 · BND-05 · Fictional quantity rule §1",
+              "preconditions": [
+                "Start each run with an independent in-memory record."
+              ],
+              "data": [
+                "DATA-05: record=demo-quantity-05, initial_quantity=2, submitted_quantity=4"
+              ],
+              "steps": [
+                "Prepare record demo-quantity-05 with saved quantity 2.",
+                "Submit integer 4 to the demo model.",
+                "Read the current quantity of demo-quantity-05."
+              ],
+              "expected": [
+                {
+                  "kind": "error",
+                  "text": "The model returns rejected for the submitted quantity."
+                },
+                {
+                  "kind": "normal",
+                  "text": "Reading the record after submission returns quantity 2."
+                }
+              ],
+              "labels": [
+                "Technique: BVA",
+                "Mode: Offline model"
+              ],
+              "cleanup": [
+                "Discard the independent in-memory record."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pending Duplicate Save",
+          "cases": [
+            {
+              "id": "QTY_006",
+              "title": "Save still pending → Submit again → Outcome awaiting clarification",
+              "priority": "P1",
+              "source": "AC-02 · SCN-01 · Q-01 · Fictional quantity brief §2",
+              "preconditions": [
+                "An explicitly approved outline. Prepare the pending-save state only after the rule and execution scope are confirmed."
+              ],
+              "data": [
+                "DATA-06: quantity=3; MOCK-01: pending response fixture proposal."
+              ],
+              "steps": [
+                "Use a controlled test fixture to hold the first save response.",
+                "Observe the action control before releasing the pending response."
+              ],
+              "expected": [
+                {
+                  "kind": "risk",
+                  "text": "Q-01: While the first save is pending, should the control be disabled, should requests be coalesced, or should the UI show a specified message?"
+                }
+              ],
+              "labels": [
+                "Readiness: Awaiting clarification"
+              ],
+              "cleanup": [
+                "Release pending events and discard the isolated fixture if installed."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

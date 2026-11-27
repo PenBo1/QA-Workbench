@@ -1,0 +1,163 @@
+{
+  "description": "Synthetic example data. Each case has an independent record.",
+  "fixtures": [
+    {
+      "id": "DATA-01",
+      "point_ids": [
+        "BND-01"
+      ],
+      "case_ids": [
+        "QTY_001"
+      ],
+      "initial_record": {
+        "id": "demo-quantity-01",
+        "quantity": 2
+      },
+      "input": {
+        "quantity": 0
+      },
+      "intentionally_invalid_fields": [
+        "quantity"
+      ],
+      "reset": "Discard the independent record after the run.",
+      "verification": {
+        "save": "rejected",
+        "quantity_on_reopen": 2
+      }
+    },
+    {
+      "id": "DATA-02",
+      "point_ids": [
+        "BND-02"
+      ],
+      "case_ids": [
+        "QTY_002"
+      ],
+      "initial_record": {
+        "id": "demo-quantity-02",
+        "quantity": 2
+      },
+      "input": {
+        "quantity": 1
+      },
+      "intentionally_invalid_fields": [],
+      "reset": "Discard the independent record after the run.",
+      "verification": {
+        "save": "saved",
+        "quantity_on_reopen": 1
+      }
+    },
+    {
+      "id": "DATA-03",
+      "point_ids": [
+        "BND-03"
+      ],
+      "case_ids": [
+        "QTY_003"
+      ],
+      "initial_record": {
+        "id": "demo-quantity-03",
+        "quantity": 1
+      },
+      "input": {
+        "quantity": 2
+      },
+      "intentionally_invalid_fields": [],
+      "reset": "Discard the independent record after the run.",
+      "verification": {
+        "save": "saved",
+        "quantity_on_reopen": 2
+      }
+    },
+    {
+      "id": "DATA-04",
+      "point_ids": [
+        "BND-04"
+      ],
+      "case_ids": [
+        "QTY_004"
+      ],
+      "initial_record": {
+        "id": "demo-quantity-04",
+        "quantity": 2
+      },
+      "input": {
+        "quantity": 3
+      },
+      "intentionally_invalid_fields": [],
+      "reset": "Discard the independent record after the run.",
+      "verification": {
+        "save": "saved",
+        "quantity_on_reopen": 3
+      }
+    },
+    {
+      "id": "DATA-05",
+      "point_ids": [
+        "BND-05"
+      ],
+      "case_ids": [
+        "QTY_005"
+      ],
+      "initial_record": {
+        "id": "demo-quantity-05",
+        "quantity": 2
+      },
+      "input": {
+        "quantity": 4
+      },
+      "intentionally_invalid_fields": [
+        "quantity"
+      ],
+      "reset": "Discard the independent record after the run.",
+      "verification": {
+        "save": "rejected",
+        "quantity_on_reopen": 2
+      }
+    },
+    {
+      "id": "DATA-06",
+      "point_ids": [
+        "SCN-01"
+      ],
+      "case_ids": [
+        "QTY_006"
+      ],
+      "initial_record": {
+        "id": "demo-quantity-06",
+        "quantity": 2
+      },
+      "input": {
+        "quantity": 3
+      },
+      "intentionally_invalid_fields": [],
+      "mock_id": "MOCK-01",
+      "reset": "Release mock events and dispose of the isolated record."
+    }
+  ],
+  "mocks": [
+    {
+      "id": "MOCK-01",
+      "scope": "Proposed controlled response for the approved test outline. The demo runner does not install this fixture.",
+      "match": {
+        "method": "PATCH",
+        "path": "/api/demo/items/demo-quantity-06",
+        "json": {
+          "quantity": 3
+        }
+      },
+      "first_match": {
+        "release_on": "Release on a test-controlled event after observing the pending action control.",
+        "response": {
+          "status": 200,
+          "json": {
+            "id": "demo-quantity-06",
+            "quantity": 3
+          }
+        }
+      },
+      "additional_matches": "Record request count and order. The business outcome is awaiting Q-01.",
+      "unmatched": "Apply the fixture runner policy and record an unexpected request if in test scope."
+    }
+  ]
+}

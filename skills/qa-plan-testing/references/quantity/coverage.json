@@ -1,0 +1,99 @@
+{
+  "rules": [
+    {
+      "id": "AC-01",
+      "status": "confirmed",
+      "source": "Fictional brief §1: quantity range and save behavior",
+      "rule": "Accept integers 1 through 3 inclusive. A successful value is readable after save. Reject values outside the interval and retain the previous value."
+    },
+    {
+      "id": "AC-02",
+      "status": "pending",
+      "source": "Fictional brief §2: duplicate submission",
+      "rule": "Observe a repeated save while the first remains pending.",
+      "question": "Q-01: While the first save is pending, should the control be disabled, should requests be coalesced, or should the UI show a specified message?"
+    }
+  ],
+  "points": [
+    {
+      "id": "BND-01",
+      "rule_id": "AC-01",
+      "status": "confirmed",
+      "scenario": "Quantity 0 below minimum",
+      "input": {
+        "initial_quantity": 2,
+        "quantity": 0
+      },
+      "expected": "The model returns rejected for the submitted quantity. Reading the record after submission returns quantity 2.",
+      "case_ids": [
+        "QTY_001"
+      ]
+    },
+    {
+      "id": "BND-02",
+      "rule_id": "AC-01",
+      "status": "confirmed",
+      "scenario": "Quantity 1 at minimum",
+      "input": {
+        "initial_quantity": 2,
+        "quantity": 1
+      },
+      "expected": "The model returns saved for the submitted quantity. Reading the record after submission returns quantity 1.",
+      "case_ids": [
+        "QTY_002"
+      ]
+    },
+    {
+      "id": "BND-03",
+      "rule_id": "AC-01",
+      "status": "confirmed",
+      "scenario": "Quantity 2 within range",
+      "input": {
+        "initial_quantity": 1,
+        "quantity": 2
+      },
+      "expected": "The model returns saved for the submitted quantity. Reading the record after submission returns quantity 2.",
+      "case_ids": [
+        "QTY_003"
+      ]
+    },
+    {
+      "id": "BND-04",
+      "rule_id": "AC-01",
+      "status": "confirmed",
+      "scenario": "Quantity 3 at maximum",
+      "input": {
+        "initial_quantity": 2,
+        "quantity": 3
+      },
+      "expected": "The model returns saved for the submitted quantity. Reading the record after submission returns quantity 3.",
+      "case_ids": [
+        "QTY_004"
+      ]
+    },
+    {
+      "id": "BND-05",
+      "rule_id": "AC-01",
+      "status": "confirmed",
+      "scenario": "Quantity 4 above maximum",
+      "input": {
+        "initial_quantity": 2,
+        "quantity": 4
+      },
+      "expected": "The model returns rejected for the submitted quantity. Reading the record after submission returns quantity 2.",
+      "case_ids": [
+        "QTY_005"
+      ]
+    },
+    {
+      "id": "SCN-01",
+      "rule_id": "AC-02",
+      "status": "pending",
+      "scenario": "Repeat save while the first submission is pending",
+      "question": "Q-01: While the first save is pending, should the control be disabled, should requests be coalesced, or should the UI show a specified message?",
+      "case_ids": [
+        "QTY_006"
+      ]
+    }
+  ]
+}

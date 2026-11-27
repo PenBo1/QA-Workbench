@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA · Write Test Reports"
+  short_description: "Write test reports, release assessments, and retrospectives"
+  icon_small: "./assets/qa-skill.png"
+  icon_large: "./assets/qa-skill.png"
+  default_prompt: "Use $qa-workbench:qa-report-test-results to write a test completion report using these execution records and exit criteria."

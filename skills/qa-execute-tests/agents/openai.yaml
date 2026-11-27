@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA · Execute and Retest"
+  short_description: "Automate, execute, and verify test cases"
+  icon_small: "./assets/qa-skill.png"
+  icon_large: "./assets/qa-skill.png"
+  default_prompt: "Use $qa-workbench:qa-execute-tests to run the selected cases on this candidate and summarize the evidence."

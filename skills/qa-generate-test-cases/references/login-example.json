@@ -1,0 +1,445 @@
+{
+  "modules": [
+    {
+      "name": "Sign-in Module",
+      "notes": "Fictional Sign-in contract, revision 1. Example values are local to the demonstration.\nAC-L01: An active account with correct credentials opens Home. AC-L02: Wrong credentials show Incorrect credentials and no session.\nAC-L03: Password is required and accepts at most 64 Unicode code points. The example selects ASCII to make length measurable.\nAC-L04: A zero-state, per-account demo counter locks on the fifth consecutive wrong-password response. Attempts before lock return Incorrect credentials. The fixture can read/reset state. A valid credential attempt remains rejected while locked.\nAC-L05: The project demo support fixtures contain one iOS and one Android reference device. Both show the same Home view.\nAC-L06: The controlled sign-in timeout is five seconds. AC-L07: Offline submission shows No connection. Q-01: Recovery behavior needs a decision.\nLegend: Expected leaf types are normal, rejection, and risk. Priorities P0/P1/P2 guide review order. Run status is recorded separately.",
+      "scenarios": [
+        {
+          "name": "Normal Flow",
+          "cases": [
+            {
+              "id": "LOGIN_001",
+              "title": "Active account and valid credentials → Submit sign-in → Home opens",
+              "priority": "P0",
+              "source": "AC-L01 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo account is active and the client is signed out."
+              ],
+              "data": [
+                "Use the synthetic account login-user@example.test and its configured demo password."
+              ],
+              "steps": [
+                "Open the demo sign-in form.",
+                "Enter the registered email.",
+                "Enter the configured correct password.",
+                "Select Sign in."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "The client opens Home and shows the synthetic account as signed in."
+                }
+              ],
+              "labels": [
+                "Type: Functional"
+              ],
+              "cleanup": [
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Exception Flow",
+          "cases": [
+            {
+              "id": "LOGIN_002",
+              "title": "Wrong password → Submit sign-in → Sign-in error and no session",
+              "priority": "P1",
+              "source": "AC-L02 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo account is active and the client is signed out.",
+                "The isolated fixture reports zero prior wrong-password responses."
+              ],
+              "data": [
+                "Use login-user@example.test and the fixture's known-wrong, well-formed password value."
+              ],
+              "steps": [
+                "Open the demo sign-in form.",
+                "Enter the registered email.",
+                "Enter a wrong but well-formed password.",
+                "Select Sign in."
+              ],
+              "expected": [
+                {
+                  "kind": "error",
+                  "text": "The form shows \"Incorrect credentials\" and stays signed out."
+                }
+              ],
+              "labels": [
+                "Technique: Equivalence partitioning"
+              ],
+              "cleanup": [
+                "Reset the demo account counter using the fixture reset and verify it starts at zero.",
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Boundary Scenarios",
+          "cases": [
+            {
+              "id": "LOGIN_003",
+              "title": "Empty password → Submit sign-in → Required field error",
+              "priority": "P1",
+              "source": "AC-L03 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo account is active and the client is signed out."
+              ],
+              "data": [
+                "Registered email; password is the empty string."
+              ],
+              "steps": [
+                "Open the demo sign-in form.",
+                "Enter the registered email, leaving the password empty.",
+                "Select Sign in."
+              ],
+              "expected": [
+                {
+                  "kind": "error",
+                  "text": "The form shows \"Password is required\" and stays on Sign in."
+                }
+              ],
+              "labels": [
+                "Type: Boundary"
+              ],
+              "cleanup": [
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            },
+            {
+              "id": "LOGIN_004",
+              "title": "Password length 65 → Submit sign-in → Length error",
+              "priority": "P1",
+              "source": "AC-L03 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo account is active and the client is signed out."
+              ],
+              "data": [
+                "Use the string `a` repeated 65 times. The demo validates by code points."
+              ],
+              "steps": [
+                "Open the demo sign-in form.",
+                "Enter the registered email and exactly 65 ASCII letters as the password.",
+                "Select Sign in."
+              ],
+              "expected": [
+                {
+                  "kind": "error",
+                  "text": "The form shows \"Use 64 characters or fewer\" and stays on Sign in."
+                }
+              ],
+              "labels": [
+                "Technique: BVA"
+              ],
+              "cleanup": [
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            },
+            {
+              "id": "LOGIN_013",
+              "title": "Password length 64 → Submit sign-in → Accepted at the upper limit",
+              "priority": "P1",
+              "source": "AC-L01 / AC-L03 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The 64-character fixture account is active and the client is signed out."
+              ],
+              "data": [
+                "Use the separate test account login-max@example.test with the demo password `a` repeated 64 times."
+              ],
+              "steps": [
+                "Open the demo sign-in form.",
+                "Enter the registered email for the 64-character fixture account.",
+                "Enter its exact 64-character ASCII password.",
+                "Select Sign in."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "The client opens Home without a length-validation error."
+                }
+              ],
+              "labels": [
+                "Technique: BVA"
+              ],
+              "cleanup": [
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Security and Limits",
+          "cases": [
+            {
+              "id": "LOGIN_010",
+              "title": "Four failed passwords → Submit the correct password → Sign-in succeeds",
+              "priority": "P1",
+              "source": "AC-L04 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo account is active and the client is signed out.",
+                "The demo fixture counter starts at 0."
+              ],
+              "data": [
+                "Use the synthetic account login-user@example.test and its configured demo password."
+              ],
+              "steps": [
+                "Open the demo sign-in form.",
+                "Submit the registered email and a wrong password four times, waiting for each response.",
+                "Enter the configured correct password and select Sign in."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "The valid attempt opens Home. No account-lock response appeared on attempts 1–4."
+                }
+              ],
+              "labels": [
+                "Technique: State transition"
+              ],
+              "cleanup": [
+                "Reset the demo account counter using the fixture reset and verify it starts at zero.",
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            },
+            {
+              "id": "LOGIN_005",
+              "title": "Four failed passwords → Submit the fifth wrong password → Account locks",
+              "priority": "P0",
+              "source": "AC-L04 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo account is active and the client is signed out.",
+                "The demo fixture counter starts at 0."
+              ],
+              "data": [
+                "Use login-user@example.test and the fixture's known-wrong, well-formed password value."
+              ],
+              "steps": [
+                "Open the demo sign-in form.",
+                "Submit the registered email and a wrong password four times, waiting for each response.",
+                "Use the fixture read-back to observe the failure count and lock state.",
+                "Submit the same email and wrong password a fifth time.",
+                "After the fifth response, read the lock state for the same account."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "After the fourth rejection, fixture read-back shows four counted failures and an unlocked account."
+                },
+                {
+                  "kind": "error",
+                  "text": "The fifth response shows \"Account locked\" and the client remains signed out."
+                },
+                {
+                  "kind": "normal",
+                  "text": "After the fifth response, fixture read-back shows the same account is locked."
+                }
+              ],
+              "labels": [
+                "Technique: State transition",
+                "Type: Account policy"
+              ],
+              "cleanup": [
+                "Reset the demo account counter using the fixture reset and verify it starts at zero.",
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            },
+            {
+              "id": "LOGIN_011",
+              "title": "Account already locked → Submit the correct password → Locked state persists",
+              "priority": "P0",
+              "source": "AC-L04 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo fixture reports the test account is locked before the attempt."
+              ],
+              "data": [
+                "Use the synthetic account login-user@example.test and its configured demo password."
+              ],
+              "steps": [
+                "Open the demo sign-in form.",
+                "Enter the registered email and configured correct password.",
+                "Select Sign in.",
+                "Read the lock state for the same account after the response."
+              ],
+              "expected": [
+                {
+                  "kind": "error",
+                  "text": "The response remains \"Account locked\" while the lock is active. The client stays signed out."
+                },
+                {
+                  "kind": "normal",
+                  "text": "The fixture still reports the account as locked after the attempt."
+                }
+              ],
+              "labels": [
+                "Technique: State transition"
+              ],
+              "cleanup": [
+                "Reset the demo account counter using the fixture reset and verify it starts at zero.",
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Compatibility",
+          "cases": [
+            {
+              "id": "LOGIN_006",
+              "title": "iOS demo device → Submit valid credentials → Home is legible and usable",
+              "priority": "P1",
+              "source": "AC-L05 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo account is active and the client is signed out.",
+                "Use the iOS demo reference device and build."
+              ],
+              "data": [
+                "Use the synthetic account login-user@example.test and its configured demo password."
+              ],
+              "steps": [
+                "Open the confirmed demo build on iOS.",
+                "Enter the registered email and correct password.",
+                "Select Sign in."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "Home opens. The signed-in identifier and primary navigation appear without clipping on the demo viewport."
+                }
+              ],
+              "labels": [
+                "Platform: iOS",
+                "Type: Compatibility"
+              ],
+              "cleanup": [
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            },
+            {
+              "id": "LOGIN_007",
+              "title": "Android demo device → Submit valid credentials → Home is legible and usable",
+              "priority": "P1",
+              "source": "AC-L05 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo account is active and the client is signed out.",
+                "Use the Android demo reference device and build."
+              ],
+              "data": [
+                "Use the synthetic account login-user@example.test and its configured demo password."
+              ],
+              "steps": [
+                "Open the confirmed demo build on Android.",
+                "Enter the registered email and correct password.",
+                "Select Sign in."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "Home opens. The signed-in identifier and primary navigation appear without clipping on the demo viewport."
+                }
+              ],
+              "labels": [
+                "Platform: Android",
+                "Type: Compatibility"
+              ],
+              "cleanup": [
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Network Conditions",
+          "cases": [
+            {
+              "id": "LOGIN_008",
+              "title": "Network response exceeds five seconds → Submit sign-in → Timeout message",
+              "priority": "P1",
+              "source": "AC-L06 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo account is active and the client is signed out."
+              ],
+              "data": [
+                "Use the synthetic account login-user@example.test and its configured demo password."
+              ],
+              "steps": [
+                "Open the demo sign-in form.",
+                "In the authorized demo network fixture, hold the sign-in response beyond five seconds.",
+                "Enter the registered email and correct password, then select Sign in."
+              ],
+              "expected": [
+                {
+                  "kind": "error",
+                  "text": "At the demo timeout, the form shows \"Sign-in timed out\" and stays signed out."
+                }
+              ],
+              "labels": [
+                "Type: Network",
+                "Mode: Controlled fixture"
+              ],
+              "cleanup": [
+                "Remove the controlled network fixture and confirm the normal network profile is restored.",
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            },
+            {
+              "id": "LOGIN_009",
+              "title": "Device is offline → Submit sign-in → Offline error and no sign-in",
+              "priority": "P1",
+              "source": "AC-L07 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "The demo account is active and the client is signed out."
+              ],
+              "data": [
+                "Use the synthetic account login-user@example.test and its configured demo password."
+              ],
+              "steps": [
+                "Open the demo sign-in form.",
+                "Enable the demo offline profile.",
+                "Enter the registered email and correct password, then select Sign in."
+              ],
+              "expected": [
+                {
+                  "kind": "error",
+                  "text": "The form shows \"No connection\" and stays signed out."
+                }
+              ],
+              "labels": [
+                "Type: Network"
+              ],
+              "cleanup": [
+                "Restore the demo online profile.",
+                "Sign out if needed and discard the isolated demo login context."
+              ]
+            },
+            {
+              "id": "LOGIN_012",
+              "title": "Connectivity restored → Retry sign-in → Recovery policy awaiting clarification",
+              "priority": "P2",
+              "source": "Q-01 · Fictional Sign-in contract, revision 1",
+              "preconditions": [
+                "This is a design question captured in a demonstration outline."
+              ],
+              "data": [
+                "No runnable fixture is assigned until the behavior is confirmed."
+              ],
+              "steps": [
+                "Identify the affected offline form and network restoration event in the case outline."
+              ],
+              "expected": [
+                {
+                  "kind": "risk",
+                  "text": "Q-01: Should reconnection trigger automatic sign-in or wait for a new user submission?"
+                }
+              ],
+              "labels": [
+                "Readiness: Awaiting clarification"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

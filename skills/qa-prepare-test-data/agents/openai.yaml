@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA · Prepare Test Data and Mocks"
+  short_description: "Build reproducible fixtures and scoped mock responses"
+  icon_small: "./assets/qa-skill.png"
+  icon_large: "./assets/qa-skill.png"
+  default_prompt: "Use $qa-workbench:qa-prepare-test-data to prepare synthetic fixtures and a mock contract for the confirmed test cases."

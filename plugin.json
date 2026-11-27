@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qa-workbench",
+  "version": "4.2.0",
+  "description": "Risk-based test planning, case design and review, test data, execution, and reporting.",
+  "keywords": [
+    "qa",
+    "testing",
+    "test-cases",
+    "test-planning",
+    "boundary-value",
+    "mock-data",
+    "test-automation",
+    "test-reporting"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "QA Workbench",
+        "shortDescription": "From requirements and test design to release evidence",
+        "longDescription": "Five QA skills for clarifying requirements, designing and reviewing cases, preparing test data and mocks, automating and executing tests, and reporting evidence. Export cases in your chosen format, with Xmind as the default and offline .xmind generation available.",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Review this PRD and identify testable rules, risks, and open decisions.",
+          "Generate test cases with boundary coverage and ask me which format to use.",
+          "Summarize these test runs and evaluate the agreed exit criteria."
+        ],
+        "brandColor": "#0B7669",
+        "logo": "./assets/qa-workbench.png",
+        "composerIcon": "./assets/qa-workbench.png"
+      }
+    }
+  }
+}

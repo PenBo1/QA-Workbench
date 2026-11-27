@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA · Plan Testing"
+  short_description: "Clarify requirements and plan risk-based coverage"
+  icon_small: "./assets/qa-skill.png"
+  icon_large: "./assets/qa-skill.png"
+  default_prompt: "Use $qa-workbench:qa-plan-testing to review these requirements, identify open decisions, and plan testing."
