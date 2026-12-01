@@ -1,34 +1,40 @@
-# Xmind export
+# Author and verify XMind maps
 
-Start from the same reviewed [case plan](input-format.md) used for all other exports. Use a local `.xmind` when the user accepts or delegates the default format.
+Start with the [reviewed inventory](input-format.md) and the [case-writing standard](xmind-case-writing.md). Carry over the user's template, language, destination, stable case IDs and open decisions.
 
-## Pick the route
-
-| Output | Preferred route when available | Fallback |
+| Target | Authoring route | Verification |
 | --- | --- | --- |
-| Editable local `.xmind` file | Existing official Xmind CLI with the required features | Use the bundled `plan-to-xmind` script |
-| Editable cloud map | Existing Xmind MCP with supported tools and an authorized destination | Deliver a local `.xmind` if acceptable and report that the cloud export is pending |
+| Editable local file | Use the installed Xmind file skill (for example `xmind-file`) with the official Xmind CLI. If only the official CLI is present, inspect its help and use its supported create, generate or batch operations. | Read every sheet back and run `xmind validate`. |
+| Explicit cloud or MCP request | Discover the configured Xmind MCP, inspect its tools, and use an operation that supports the requested destination. If a local file is also required, verify an actual editable export. | Read back the map or export and provide its working locator. |
+| Missing integration, sign-in or capability | Try another official tool that supports the same destination. Preserve the reviewed outline and name the exact missing capability if file generation remains blocked. Obtain agreement before moving local data to a cloud destination. | Record the file or link as pending until actually created. |
 
-Check the installed CLI and its command help. Use the offline exporter if the integration is absent, blocked by authentication, fails, or cannot produce a verified file. Send case data to a service only within the user's approved scope.
+Native XMind writing belongs exclusively to the Xmind skill, official CLI or configured MCP. Never assemble or modify a native map with a custom Python/JS exporter or archive writer. Preparing Markdown, input data or an official CLI spec is supported.
 
-## Generate a local file offline
+Use a layout suited to the reader. A review overview can contrast inputs and outcomes. For the default four-level design profile, put short actions and plain-text observable results at level four, with their case ID at level three. Share repeated setup and reference it explicitly. Show pending decisions in text. For a restyle, inspect the original sheets, labels and notes before editing. Read back the IDs, discriminating values, priority, question status and assertions. When visual quality is requested, inspect an available rendered preview and report the verification performed.
 
-Run from the `qa-generate-test-cases` skill directory with Python 3.9 or later. Choose a new output path in the user's workspace. The exporter validates the case plan, writes an editable `.xmind` archive using the Python standard library, and reads back the topics, notes, and manifest.
+## Apply and verify native markers
+
+Apply the markers to the actual map after its topics exist. A reused template carries markers on its sample topics. Newly added cases need their own markers. Keep marker meanings consistent across sheets.
+
+| Meaning | Topic | Default native marker ID |
+| --- | --- | --- |
+| P0 | Case | `priority-1` |
+| P1 | Case | `priority-2` |
+| P2 | Case | `priority-3` |
+| Pending decision | Pending expectation with its question ID | `flag-yellow` |
+
+1. On the local CLI route, use `xmind marker` or the `marker` operation in `xmind batch`. Select the sheet and the exact topic. Batch multiple operations and inspect each operation result. For repeated topic titles, use the tool's topic ID if supported or include the question ID in the visible title to identify the right topic. When updating a case's priority, check that only the selected priority marker remains.
+2. On the MCP route, use the tool's native marker capability and read back the saved topics. If the selected destination cannot store or verify native markers, keep the short status text and report the specific limitation.
+3. Show the mapping once where the reader can find it. Use Xmind's **Show Legend** when the available authoring tool exposes it, or use one compact line in the overview or module notes. Keep the case tree compatible with the requested template or import profile.
+4. Run `xmind validate` for local files. Check marker counts per sheet with `xmind describe --json`. To confirm placement, inspect topic-level marker metadata or the rendered map. For the canonical exchange layout, `case_exchange.py xmind-to-table` already checks exact marker placement against the approved plan. Repair missing or misplaced markers and read the file again before claiming they were applied.
+
+For a local authoring example:
 
 ```sh
-python -X utf8 scripts/case_exchange.py plan-to-xmind references/login-example.json login.xmind
-python -X utf8 scripts/case_exchange.py plan-to-xmind path/to/plan.json path/to/test-cases.xmind --language zh
+xmind marker cases.xmind --sheet "Test Cases" --topic "PKG_002 | Two hours remaining" --marker priority-1
+xmind marker cases.xmind --sheet "Test Cases" --topic "Pending: Q-01 expiry behavior" --marker flag-yellow
+xmind validate cases.xmind --quiet
+xmind describe cases.xmind --sheet "Test Cases" --json
 ```
 
-Set `--language zh` for Chinese step, expectation, and note labels. English labels are the default. Module names and case content retain their input language. If an external exporter left a file at the intended path, choose a fresh path for the fallback.
-
-## Project and verify the cases
-
-- Use one sheet and central topic per module. The topic hierarchy is module → scenario → case → ordered actions and expectations. Give each case a topic with its stable ID, priority, and three-part title. Keep the source, preconditions, data, cleanup, labels, and design status in case notes. Keep the question ID in `risk` expectations and label them as awaiting clarification. Record design-only cases as `Not run`.
-- Use the installed help for the official CLI. Creation commands include `xmind create --from-markdown` and `xmind generate --spec`. Run `xmind validate`, inspect each sheet, and compare it to the reviewed inventory. Use the offline script if the CLI output drops required content.
-- For a cloud map, check the result and provide the observed link. A preview may require the account holder to select **Edit in Xmind** to save it. When the user also needs a native file, verify the download or generate it locally from the plan.
-- Compare module, scenario, and case counts, case IDs, ordered steps and results, notes, and pending questions. If the local exporter also fails after troubleshooting, report the cause and deliver the reviewed inventory and four-level outline.
-
-## Setup on request
-
-The [official CLI installation guide](https://github.com/xmindltd/xmind-cli#getting-started) covers `@xmindltd/xmind-cli`. Check `xmind --version` and `xmind auth status`. For cloud integration, use the [Xmind MCP guide](https://xmind.com/user-guide/xmind-mcp) and the client's MCP settings. In Codex CLI the registration command is `codex mcp add xmind --url https://app.xmind.com/api/mcp`. The account holder completes any sign-in, then the client reloads its tool catalog.
+[Official Xmind marker and legend guide](https://xmind.com/user-guide/marker-new)

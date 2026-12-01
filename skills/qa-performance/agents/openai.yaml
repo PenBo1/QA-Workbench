@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA · Performance Testing"
+  short_description: "Design measurable workloads and scoped k6 runs"
+  default_prompt: "Use $qa-workbench:qa-performance to design a workload with observable thresholds and stop conditions."

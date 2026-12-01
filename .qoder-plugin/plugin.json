@@ -1,0 +1,28 @@
+{
+  "name": "qa-workbench",
+  "version": "4.2.1",
+  "description": "Plan QA coverage, confirm tester tool choices, design cases, automate checks, diagnose failures, file reproducible defects, and produce QA and Allure reports.",
+  "author": {
+    "name": "PenBo1",
+    "url": "https://github.com/PenBo1"
+  },
+  "repository": "https://github.com/PenBo1/QA-Workbench",
+  "homepage": "https://github.com/PenBo1/QA-Workbench",
+  "keywords": [
+    "quality-assurance",
+    "test-design",
+    "framework-selection",
+    "playwright",
+    "pytest",
+    "allure",
+    "api-testing",
+    "k6",
+    "test-data",
+    "failure-triage",
+    "xmind",
+    "defect-triage"
+  ],
+  "displayName": "QA Workbench",
+  "skills": "./skills",
+  "license": "MIT"
+}

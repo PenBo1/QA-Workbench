@@ -1,38 +1,50 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qa-workbench",
-  "version": "4.2.0",
-  "description": "Risk-based test planning, case design and review, test data, execution, and reporting.",
+  "version": "4.2.1",
+  "description": "Plan QA coverage, confirm tester tool choices, design cases, automate checks, diagnose failures, file reproducible defects, and produce QA and Allure reports.",
+  "author": {
+    "name": "PenBo1",
+    "url": "https://github.com/PenBo1"
+  },
+  "homepage": "https://github.com/PenBo1/QA-Workbench",
+  "repository": "https://github.com/PenBo1/QA-Workbench",
   "keywords": [
-    "qa",
-    "testing",
-    "test-cases",
-    "test-planning",
-    "boundary-value",
-    "mock-data",
-    "test-automation",
-    "test-reporting"
+    "quality-assurance",
+    "test-design",
+    "framework-selection",
+    "playwright",
+    "pytest",
+    "allure",
+    "api-testing",
+    "k6",
+    "test-data",
+    "failure-triage",
+    "xmind",
+    "defect-triage"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "QA Workbench",
-        "shortDescription": "From requirements and test design to release evidence",
-        "longDescription": "Five QA skills for clarifying requirements, designing and reviewing cases, preparing test data and mocks, automating and executing tests, and reporting evidence. Export cases in your chosen format, with Xmind as the default and offline .xmind generation available.",
+        "shortDescription": "From tester decisions to executable cases and run evidence",
+        "longDescription": "Fourteen skills for requirement clarification, test design, automation, failure diagnosis, defect filing, release assessment and Allure HTML reporting for pytest. Local XMind files use native Xmind tooling.",
         "category": "Productivity",
         "capabilities": [
           "Interactive",
           "Write"
         ],
         "defaultPrompt": [
-          "Review this PRD and identify testable rules, risks, and open decisions.",
-          "Generate test cases with boundary coverage and ask me which format to use.",
-          "Summarize these test runs and evaluate the agreed exit criteria."
+          "Compare viable UI frameworks for this new project, then ask which one to implement.",
+          "Write compact cases with exact expected values. Use native markers in XMind.",
+          "Run my pytest smoke tests and generate an Allure HTML report."
         ],
         "brandColor": "#0B7669",
         "logo": "./assets/qa-workbench.png",
-        "composerIcon": "./assets/qa-workbench.png"
+        "composerIcon": "./assets/qa-workbench.png",
+        "websiteURL": "https://github.com/PenBo1/QA-Workbench"
       }
     }
-  }
+  },
+  "license": "MIT"
 }

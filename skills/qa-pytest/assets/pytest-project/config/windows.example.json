@@ -1,0 +1,14 @@
+{
+  "capabilities": {
+    "platformName": "Windows",
+    "appium:automationName": "Wincore",
+    "appium:app": "C:\\QA\\Example.exe"
+  },
+  "scenario": {
+    "action_id": "qa-confirm",
+    "result_id": "qa-status",
+    "attribute": "Name",
+    "before": "Ready",
+    "after": "Complete"
+  }
+}

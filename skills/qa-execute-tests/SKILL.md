@@ -5,13 +5,20 @@ description: Implement automated checks, execute scoped QA cases, and retest fix
 
 # QA · Execute and Retest
 
-Start from the confirmed test objective, expected outcome, and target. For a test run, use the case inventory or exploratory charter and the [data and evidence guide](../qa-prepare-test-data/references/data-and-evidence.md) and [defect, regression and rollout SOP](../qa-plan-testing/references/lifecycle.md). Use the authorized project runner, CLI, API, files or MCP interface. Respect the request's execution and environment bounds. Keep computer-use outside this workflow.
+## Scope the run or hand off diagnosis
 
-## Implement automated checks when requested
+If the user supplies a failed run and wants the cause, use [failure diagnosis](../qa-diagnose-failure/SKILL.md). For a new run, establish candidate, target, cases and permitted writes. If “test this” could mean a design or an actual run, ask which deliverable they need while preparing the case selection. See [decision prompts](../qa-select-automation/references/interview.md).
 
-1. Inspect the project runner, existing suites, fixtures and CI conventions. Where allowed, run the smallest relevant baseline. Choose the lightest layer that observes the expected outcome. Prioritize stable, high-risk or repeated checks.
-2. Map each case and variant to a test name, preconditions, data and assertion. Reuse deterministic fixtures and observable waits. Make tests rerunnable in isolation, verify cleanup, and keep case IDs in the results. Capture the documented outcome and material side effects. Leave open questions in the coverage mapping until their outcomes are confirmed.
-3. Check discovery and selection, then run the smallest relevant suite when the target and permissions allow it. Report authored versus actually run cases, the command, target, first failures and retries, and any known limitations. Use the [automation guide](references/automation.md) for layer selection, CI and detailed verification.
+Start from the confirmed test objective, expected outcome, and target. For a test run, use the case inventory or exploratory charter and the [data and evidence guide](../qa-prepare-test-data/references/data-and-evidence.md) and [defect, regression and rollout SOP](../qa-plan-testing/references/lifecycle.md). Use the authorized project runner, CLI, API, files or MCP interface. For a requested UI run, prefer the project's UI tests. When the observable result exists only in the browser, use an available browser-testing skill on the specified test environment and return the resulting observation against its case ID. Preserve the user's execution scope and test data.
+
+## Handoff from design
+
+Before selecting cases, read their design status and question IDs. Run confirmed independent cases in the authorized target. Carry provisional rows into the ledger with the missing decision named. When requirements are known but the expected value cannot be observed, report the missing observation or fixture. Return case and attempt IDs, expected and actual values, and evidence to the requester. A request only to write or review cases ends in case design.
+
+
+## Choose the implementation owner
+
+Use the [skill decision table](../qa-select-automation/references/routing.md) when the task calls for authoring at a specific layer. This skill owns run selection, attempts, retest and regression across those layers.
 
 ## Confirm entry conditions for a run
 
@@ -38,7 +45,7 @@ Start from the confirmed test objective, expected outcome, and target. For a tes
 1. Capture the confirmed discrepancy, minimal reproducible setup, expected rule, actual observation, frequency/attempts, affected build and scope, impact, evidence and workaround. Record severity by impact and priority by response urgency using the project's definitions. Link related issues or duplicate dispositions when established. Keep unresolved causes as hypotheses.
 2. Track owner, current state, fix candidate, retest condition and evidence. A nonreproduced failure has a recorded attempt and next diagnostic step. A deferral has a recorded risk owner and acceptance within the stated release scope.
 3. Retest the original rule and condition on the stated candidate under comparable setup. Preserve the original failure and report what changed. Expand regression using changed code/contracts, shared defaults, affected states, platform or flag combinations, and upstream/downstream consumers. Include negative/invariant assertions where the fix can move the failure. Record excluded combinations and why.
-4. Recommend close, reopen, defer, or further investigation with evidence. Update a shared tracker only when that action is requested and available. Use fresh evidence for fixes and related regression.
+4. Recommend close, reopen, defer, or further investigation with evidence. Use [defect reporting](../qa-file-defect/SKILL.md) for the ticket and disposition. Update a shared tracker only when that action is requested and available. Use fresh evidence for fixes and related regression.
 
 ## Verify a rollout when requested
 

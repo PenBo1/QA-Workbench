@@ -5,7 +5,15 @@ description: Prepare synthetic test data, isolated fixtures, clock and concurren
 
 # QA · Prepare Test Data and Mocks
 
+## Clarify isolation and reset
+
+Before provisioning shared data, resolve the tenant, allowed setup/read-back, clock control and cleanup ownership if they are unknown. Ask whether an external dependency must be real or may be stubbed when that changes the objective. For a specification only, name these as prerequisites and supply synthetic fixtures. See [decision prompts](../qa-select-automation/references/interview.md).
+
 Use this skill to make a scenario reproducible. Read the case points, field and dependency contracts, approved target, setup mechanisms, and [data and evidence rules](references/data-and-evidence.md). Resolve any uncertainty that changes data validity, intended dependency behavior, or the permitted target before creating the affected fixture.
+
+## Inputs from the case owner
+
+Carry forward the case IDs, fixed decisions, open questions, units and observable end state. For an unresolved business rule, propose contrasting inputs with the expected result marked pending. For a confirmed rule, include a read-back that proves the fixture starts in the advertised partition. Return fixture IDs, control values, and reset steps to the requesting skill. Creating a fixture specification completes a design-only request.
 
 ## Design the data inventory
 

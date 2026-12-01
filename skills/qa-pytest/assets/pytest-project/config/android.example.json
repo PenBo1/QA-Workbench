@@ -1,0 +1,15 @@
+{
+  "capabilities": {
+    "platformName": "Android",
+    "appium:automationName": "UiAutomator2",
+    "appium:app": "/path/on/appium-host/application.apk",
+    "appium:udid": "REPLACE_DEVICE_ID"
+  },
+  "scenario": {
+    "action_id": "qa-confirm",
+    "result_id": "qa-status",
+    "attribute": "text",
+    "before": "Ready",
+    "after": "Complete"
+  }
+}

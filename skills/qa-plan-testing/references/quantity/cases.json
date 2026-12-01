@@ -9,7 +9,7 @@
           "cases": [
             {
               "id": "QTY_003",
-              "title": "Quantity 2 within range → Submit save → Save and reopen with quantity 2",
+              "title": "Quantity 2",
               "priority": "P0",
               "source": "AC-01 · BND-03 · Fictional quantity rule §1",
               "preconditions": [
@@ -19,18 +19,16 @@
                 "DATA-03: record=demo-quantity-03, initial_quantity=1, submitted_quantity=2"
               ],
               "steps": [
-                "Prepare record demo-quantity-03 with saved quantity 1.",
-                "Submit integer 2 to the demo model.",
-                "Read the current quantity of demo-quantity-03."
+                "Save 2; reopen the fixture record."
               ],
               "expected": [
                 {
                   "kind": "normal",
-                  "text": "The model returns saved for the submitted quantity."
+                  "text": "Save returns saved."
                 },
                 {
                   "kind": "normal",
-                  "text": "Reading the record after submission returns quantity 2."
+                  "text": "Reopened quantity is 2."
                 }
               ],
               "labels": [
@@ -48,7 +46,7 @@
           "cases": [
             {
               "id": "QTY_001",
-              "title": "Quantity 0 below minimum → Submit save → Reject 0 and retain quantity 2",
+              "title": "Quantity 0",
               "priority": "P1",
               "source": "AC-01 · BND-01 · Fictional quantity rule §1",
               "preconditions": [
@@ -58,18 +56,16 @@
                 "DATA-01: record=demo-quantity-01, initial_quantity=2, submitted_quantity=0"
               ],
               "steps": [
-                "Prepare record demo-quantity-01 with saved quantity 2.",
-                "Submit integer 0 to the demo model.",
-                "Read the current quantity of demo-quantity-01."
+                "Save 0; reopen the fixture record."
               ],
               "expected": [
                 {
                   "kind": "error",
-                  "text": "The model returns rejected for the submitted quantity."
+                  "text": "Save returns rejected."
                 },
                 {
                   "kind": "normal",
-                  "text": "Reading the record after submission returns quantity 2."
+                  "text": "Reopened quantity is 2."
                 }
               ],
               "labels": [
@@ -82,7 +78,7 @@
             },
             {
               "id": "QTY_002",
-              "title": "Quantity 1 at minimum → Submit save → Save and reopen with quantity 1",
+              "title": "Quantity 1",
               "priority": "P0",
               "source": "AC-01 · BND-02 · Fictional quantity rule §1",
               "preconditions": [
@@ -92,18 +88,16 @@
                 "DATA-02: record=demo-quantity-02, initial_quantity=2, submitted_quantity=1"
               ],
               "steps": [
-                "Prepare record demo-quantity-02 with saved quantity 2.",
-                "Submit integer 1 to the demo model.",
-                "Read the current quantity of demo-quantity-02."
+                "Save 1; reopen the fixture record."
               ],
               "expected": [
                 {
                   "kind": "normal",
-                  "text": "The model returns saved for the submitted quantity."
+                  "text": "Save returns saved."
                 },
                 {
                   "kind": "normal",
-                  "text": "Reading the record after submission returns quantity 1."
+                  "text": "Reopened quantity is 1."
                 }
               ],
               "labels": [
@@ -116,7 +110,7 @@
             },
             {
               "id": "QTY_004",
-              "title": "Quantity 3 at maximum → Submit save → Save and reopen with quantity 3",
+              "title": "Quantity 3",
               "priority": "P0",
               "source": "AC-01 · BND-04 · Fictional quantity rule §1",
               "preconditions": [
@@ -126,18 +120,16 @@
                 "DATA-04: record=demo-quantity-04, initial_quantity=2, submitted_quantity=3"
               ],
               "steps": [
-                "Prepare record demo-quantity-04 with saved quantity 2.",
-                "Submit integer 3 to the demo model.",
-                "Read the current quantity of demo-quantity-04."
+                "Save 3; reopen the fixture record."
               ],
               "expected": [
                 {
                   "kind": "normal",
-                  "text": "The model returns saved for the submitted quantity."
+                  "text": "Save returns saved."
                 },
                 {
                   "kind": "normal",
-                  "text": "Reading the record after submission returns quantity 3."
+                  "text": "Reopened quantity is 3."
                 }
               ],
               "labels": [
@@ -150,7 +142,7 @@
             },
             {
               "id": "QTY_005",
-              "title": "Quantity 4 above maximum → Submit save → Reject 4 and retain quantity 2",
+              "title": "Quantity 4",
               "priority": "P1",
               "source": "AC-01 · BND-05 · Fictional quantity rule §1",
               "preconditions": [
@@ -160,18 +152,16 @@
                 "DATA-05: record=demo-quantity-05, initial_quantity=2, submitted_quantity=4"
               ],
               "steps": [
-                "Prepare record demo-quantity-05 with saved quantity 2.",
-                "Submit integer 4 to the demo model.",
-                "Read the current quantity of demo-quantity-05."
+                "Save 4; reopen the fixture record."
               ],
               "expected": [
                 {
                   "kind": "error",
-                  "text": "The model returns rejected for the submitted quantity."
+                  "text": "Save returns rejected."
                 },
                 {
                   "kind": "normal",
-                  "text": "Reading the record after submission returns quantity 2."
+                  "text": "Reopened quantity is 2."
                 }
               ],
               "labels": [
@@ -189,7 +179,7 @@
           "cases": [
             {
               "id": "QTY_006",
-              "title": "Save still pending → Submit again → Outcome awaiting clarification",
+              "title": "Second save while pending",
               "priority": "P1",
               "source": "AC-02 · SCN-01 · Q-01 · Fictional quantity brief §2",
               "preconditions": [
@@ -199,13 +189,12 @@
                 "DATA-06: quantity=3; MOCK-01: pending response fixture proposal."
               ],
               "steps": [
-                "Use a controlled test fixture to hold the first save response.",
-                "Observe the action control before releasing the pending response."
+                "Hold the first save; inspect the Save control."
               ],
               "expected": [
                 {
                   "kind": "risk",
-                  "text": "Q-01: While the first save is pending, should the control be disabled, should requests be coalesced, or should the UI show a specified message?"
+                  "text": "Q-01: Disable Save, merge requests, or show a message?"
                 }
               ],
               "labels": [

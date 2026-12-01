@@ -1,11 +1,19 @@
 ---
 name: qa-plan-testing
-description: Clarify product requirements, extract testable acceptance rules, identify change risks, and plan test scope and readiness for a feature, defect, or release.
+description: Clarify requirements, extract acceptance rules, plan risk-based coverage, or coordinate a multi-stage QA request.
 ---
 
 # QA · Plan Testing
 
+## Ask about acceptance authority
+
+When two sources conflict, name the rule and give an input that would get opposite verdicts. Ask which source and revision govern the release, keep the competing outcome pending, and continue the independent coverage. Use [decision prompts](../qa-select-automation/references/interview.md) when the decision involves a tool or execution destination.
+
 Use the requested deliverable and the available source material to size the work. For a small change, capture the scope, rules, risks, and open questions together. Use the [QA lifecycle](references/lifecycle.md) and [templates](references/templates.md) when the work spans several stages or a release decision.
+
+## Start from the user's decision
+
+For a short request, distinguish the requested artifact from the business rules that govern it. Read the material already supplied. Repeat the independently testable promises in the user's language, and identify the smallest example on which plausible readings disagree. Use the [clarification workflow](references/intake.md) for unresolved decisions and partial answers. When requirements and outcomes are already explicit, produce the requested plan directly. When the user also requested cases, carry the findings into case design during the same task.
 
 ## Understand and decompose the change
 
@@ -19,6 +27,10 @@ Use the requested deliverable and the available source material to size the work
 - Prioritize by customer impact, blast radius, uncertainty, and likelihood. Tie each major risk to an approved rule or change, the chosen test layer, data and environment, a way to observe the result, and any remaining gap. Use the project's scoring and gate conventions when available.
 - Choose the lightest layer that can prove each result. Select smoke, core flows, regression on shared components and consumers, and any applicable accessibility, platform, performance, migration, recovery, or dependency checks. For non-functional coverage, identify the approved workload, measurement, and threshold. Use the [test-type matrix](references/test-types.md) when the change spans several targets.
 - For execution or release, record the candidate and environment, fixture and dependency readiness, responsible owners, required checks, evidence, and agreed exit criteria. Clarify rollout and recovery decisions when requested. If coverage is reduced, state the omission, consequence, and decision owner.
+
+## Handoff
+
+For multi-stage work, route by the requested deliverable using the [skill decision table](../qa-select-automation/references/routing.md). Pass the current rule and case IDs, confirmed choices, unresolved questions and intended output. A known runner or format is part of that handoff.
 
 ## Deliver
 

@@ -3,4 +3,4 @@ interface:
   short_description: "Design and review traceable test cases"
   icon_small: "./assets/qa-skill.png"
   icon_large: "./assets/qa-skill.png"
-  default_prompt: "Use $qa-workbench:qa-generate-test-cases to turn these requirements into cases, check the boundaries, and ask me which format to use."
+  default_prompt: "Use $qa-workbench:qa-generate-test-cases to turn these requirements into concise cases, clarify uncertain outcomes, and apply native markers to any XMind output."

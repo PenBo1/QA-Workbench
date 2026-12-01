@@ -48,7 +48,16 @@ async function main() {
   const sheet = workbook.worksheets.add('Cases');
   const endRow = table.rows.length + 1;
   sheet.showGridLines = false;
-  sheet.getRange(`A1:M${endRow}`).values = [headers, ...table.rows];
+  // The range API parses formula-like strings, even in a text-formatted range.
+  // Stage those cells as plain text and restore their exact content in the typed model.
+  const literalValues = new Map();
+  const textRows = table.rows.map((row, rowIndex) => row.map((cell, columnIndex) => {
+    if (!cell.startsWith('=') && !cell.startsWith("'")) return cell;
+    const address = String.fromCharCode(65 + columnIndex) + (rowIndex + 2);
+    literalValues.set(address, cell);
+    return 'literal text';
+  }));
+  sheet.getRange(`A1:M${endRow}`).values = [headers, ...textRows];
   sheet.getRange('A1:M1').format = {
     fill: '#12324A', font: { bold: true, color: '#FFFFFF', size: 11 },
     wrapText: true, verticalAlignment: 'center', rowHeight: 28,
@@ -67,7 +76,17 @@ async function main() {
     if (row[12] === 'review_required') sheet.getRange(`M${line}`).format.fill = '#FFF2D3';
   }
   sheet.freezePanes.freezeRows(1);
-  const file = await SpreadsheetFile.exportXlsx(workbook);
+  let exportBook = workbook;
+  if (literalValues.size) {
+    const model = workbook.toProto();
+    for (const row of model.sheets[0].rows) {
+      for (const cell of row.cells) {
+        if (literalValues.has(cell.address)) cell.value = literalValues.get(cell.address);
+      }
+    }
+    exportBook = Workbook.load(model);
+  }
+  const file = await SpreadsheetFile.exportXlsx(exportBook);
   await writeFile(output, file.data, { flag: 'wx' });
   console.log(`Exported ${table.rows.length} case(s) to ${resolve(output)}`);
 }

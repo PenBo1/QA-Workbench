@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA · Defect Reporting"
+  short_description: "Draft reproducible defects and separate impact from urgency"
+  default_prompt: "Use $qa-workbench:qa-file-defect to draft this bug, explain severity and proposed priority, and identify missing evidence."

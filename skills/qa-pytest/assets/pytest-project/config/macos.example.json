@@ -1,0 +1,14 @@
+{
+  "capabilities": {
+    "platformName": "Mac",
+    "appium:automationName": "Mac2",
+    "appium:bundleId": "com.example.qaapp"
+  },
+  "scenario": {
+    "action_id": "qa-confirm",
+    "result_id": "qa-status",
+    "attribute": "label",
+    "before": "Ready",
+    "after": "Complete"
+  }
+}

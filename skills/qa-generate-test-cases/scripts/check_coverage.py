@@ -8,24 +8,16 @@ from pathlib import Path
 import re
 import sys
 
-from case_plan import design_status
+from case_plan import design_status, read_plan
 
 
 class InputError(ValueError):
     """The coverage files have incompatible structure or broken references."""
 
 
-def unique_fields(pairs):
-    fields = {}
-    for key, value in pairs:
-        if key in fields:
-            raise InputError(f"Duplicate JSON field: {key}")
-        fields[key] = value
-    return fields
-
-
 def read_object(path):
-    document = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
+    # Case plans and ledgers reject duplicate fields in the same way.
+    document = read_plan(path)
     if not isinstance(document, dict):
         raise InputError(f"{path}: expected a JSON object")
     return document

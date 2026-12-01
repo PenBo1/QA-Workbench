@@ -15,6 +15,7 @@ class PlanError(ValueError):
 
 
 def design_status(expected):
+    """Any unresolved oracle keeps the whole case outside runnable coverage."""
     return "review_required" if any(item["kind"].strip() == "risk" for item in expected) else "designed"
 
 
@@ -94,10 +95,7 @@ def validate_case(case, path, seen_ids):
     case = object_at(case, path, required, ("preconditions", "data", "cleanup", "labels"))
     identifier = text_at(case["id"], f"{path}.id")
     unique_key(identifier, seen_ids, f"{path}.id")
-    title = text_at(case["title"], f"{path}.title")
-    title_parts = title.split("→")
-    if len(title_parts) != 3 or any(not part.strip() for part in title_parts):
-        raise PlanError(f"{path}.title must use Scenario → Action → Observable result")
+    text_at(case["title"], f"{path}.title")
     text_at(case["source"], f"{path}.source")
     if text_at(case["priority"], f"{path}.priority") not in PRIORITIES:
         raise PlanError(f"{path}.priority must be P0, P1, or P2")

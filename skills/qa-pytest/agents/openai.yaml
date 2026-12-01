@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA · Pytest"
+  short_description: "Scaffold cross-platform pytest projects and run checks"
+  default_prompt: "Use $qa-workbench:qa-pytest to scaffold a pytest project with the layers we need and verify collection and reports."

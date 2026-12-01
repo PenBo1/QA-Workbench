@@ -9,7 +9,7 @@
           "cases": [
             {
               "id": "LOGIN_001",
-              "title": "Active account and valid credentials → Submit sign-in → Home opens",
+              "title": "Valid credentials",
               "priority": "P0",
               "source": "AC-L01 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -19,15 +19,12 @@
                 "Use the synthetic account login-user@example.test and its configured demo password."
               ],
               "steps": [
-                "Open the demo sign-in form.",
-                "Enter the registered email.",
-                "Enter the configured correct password.",
-                "Select Sign in."
+                "Sign in with the active demo account."
               ],
               "expected": [
                 {
                   "kind": "normal",
-                  "text": "The client opens Home and shows the synthetic account as signed in."
+                  "text": "Home shows the signed-in account."
                 }
               ],
               "labels": [
@@ -44,7 +41,7 @@
           "cases": [
             {
               "id": "LOGIN_002",
-              "title": "Wrong password → Submit sign-in → Sign-in error and no session",
+              "title": "Wrong password",
               "priority": "P1",
               "source": "AC-L02 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -55,15 +52,12 @@
                 "Use login-user@example.test and the fixture's known-wrong, well-formed password value."
               ],
               "steps": [
-                "Open the demo sign-in form.",
-                "Enter the registered email.",
-                "Enter a wrong but well-formed password.",
-                "Select Sign in."
+                "Submit a wrong password for the demo account."
               ],
               "expected": [
                 {
                   "kind": "error",
-                  "text": "The form shows \"Incorrect credentials\" and stays signed out."
+                  "text": "“Incorrect credentials”; account stays signed out."
                 }
               ],
               "labels": [
@@ -81,7 +75,7 @@
           "cases": [
             {
               "id": "LOGIN_003",
-              "title": "Empty password → Submit sign-in → Required field error",
+              "title": "Empty password",
               "priority": "P1",
               "source": "AC-L03 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -91,14 +85,12 @@
                 "Registered email; password is the empty string."
               ],
               "steps": [
-                "Open the demo sign-in form.",
-                "Enter the registered email, leaving the password empty.",
-                "Select Sign in."
+                "Submit the demo email with an empty password."
               ],
               "expected": [
                 {
                   "kind": "error",
-                  "text": "The form shows \"Password is required\" and stays on Sign in."
+                  "text": "“Password is required”; sign-in stays open."
                 }
               ],
               "labels": [
@@ -110,7 +102,7 @@
             },
             {
               "id": "LOGIN_004",
-              "title": "Password length 65 → Submit sign-in → Length error",
+              "title": "65-character password",
               "priority": "P1",
               "source": "AC-L03 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -120,14 +112,12 @@
                 "Use the string `a` repeated 65 times. The demo validates by code points."
               ],
               "steps": [
-                "Open the demo sign-in form.",
-                "Enter the registered email and exactly 65 ASCII letters as the password.",
-                "Select Sign in."
+                "Submit the demo email with 65 ASCII letters."
               ],
               "expected": [
                 {
                   "kind": "error",
-                  "text": "The form shows \"Use 64 characters or fewer\" and stays on Sign in."
+                  "text": "“Use 64 characters or fewer”; sign-in stays open."
                 }
               ],
               "labels": [
@@ -139,7 +129,7 @@
             },
             {
               "id": "LOGIN_013",
-              "title": "Password length 64 → Submit sign-in → Accepted at the upper limit",
+              "title": "64-character password",
               "priority": "P1",
               "source": "AC-L01 / AC-L03 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -149,15 +139,12 @@
                 "Use the separate test account login-max@example.test with the demo password `a` repeated 64 times."
               ],
               "steps": [
-                "Open the demo sign-in form.",
-                "Enter the registered email for the 64-character fixture account.",
-                "Enter its exact 64-character ASCII password.",
-                "Select Sign in."
+                "Sign in using the 64-character account fixture."
               ],
               "expected": [
                 {
                   "kind": "normal",
-                  "text": "The client opens Home without a length-validation error."
+                  "text": "Home opens without a length error."
                 }
               ],
               "labels": [
@@ -174,7 +161,7 @@
           "cases": [
             {
               "id": "LOGIN_010",
-              "title": "Four failed passwords → Submit the correct password → Sign-in succeeds",
+              "title": "Correct password on attempt 5",
               "priority": "P1",
               "source": "AC-L04 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -185,14 +172,13 @@
                 "Use the synthetic account login-user@example.test and its configured demo password."
               ],
               "steps": [
-                "Open the demo sign-in form.",
-                "Submit the registered email and a wrong password four times, waiting for each response.",
-                "Enter the configured correct password and select Sign in."
+                "Submit four wrong passwords, waiting after each.",
+                "Submit the correct password on attempt 5."
               ],
               "expected": [
                 {
                   "kind": "normal",
-                  "text": "The valid attempt opens Home. No account-lock response appeared on attempts 1–4."
+                  "text": "No lock on attempts 1–4; attempt 5 opens Home."
                 }
               ],
               "labels": [
@@ -205,7 +191,7 @@
             },
             {
               "id": "LOGIN_005",
-              "title": "Four failed passwords → Submit the fifth wrong password → Account locks",
+              "title": "Fifth wrong password",
               "priority": "P0",
               "source": "AC-L04 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -216,24 +202,21 @@
                 "Use login-user@example.test and the fixture's known-wrong, well-formed password value."
               ],
               "steps": [
-                "Open the demo sign-in form.",
-                "Submit the registered email and a wrong password four times, waiting for each response.",
-                "Use the fixture read-back to observe the failure count and lock state.",
-                "Submit the same email and wrong password a fifth time.",
-                "After the fifth response, read the lock state for the same account."
+                "Submit four wrong passwords; inspect the account.",
+                "Submit a fifth wrong password; recheck the account."
               ],
               "expected": [
                 {
                   "kind": "normal",
-                  "text": "After the fourth rejection, fixture read-back shows four counted failures and an unlocked account."
+                  "text": "After attempt 4: four failures, account unlocked."
                 },
                 {
                   "kind": "error",
-                  "text": "The fifth response shows \"Account locked\" and the client remains signed out."
+                  "text": "After attempt 5: “Account locked”; no session."
                 },
                 {
                   "kind": "normal",
-                  "text": "After the fifth response, fixture read-back shows the same account is locked."
+                  "text": "The account now reports locked."
                 }
               ],
               "labels": [
@@ -247,7 +230,7 @@
             },
             {
               "id": "LOGIN_011",
-              "title": "Account already locked → Submit the correct password → Locked state persists",
+              "title": "Sign-in during lockout",
               "priority": "P0",
               "source": "AC-L04 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -257,19 +240,17 @@
                 "Use the synthetic account login-user@example.test and its configured demo password."
               ],
               "steps": [
-                "Open the demo sign-in form.",
-                "Enter the registered email and configured correct password.",
-                "Select Sign in.",
-                "Read the lock state for the same account after the response."
+                "Submit the correct password while locked.",
+                "Read back the same account."
               ],
               "expected": [
                 {
                   "kind": "error",
-                  "text": "The response remains \"Account locked\" while the lock is active. The client stays signed out."
+                  "text": "“Account locked”; no session."
                 },
                 {
                   "kind": "normal",
-                  "text": "The fixture still reports the account as locked after the attempt."
+                  "text": "The account remains locked."
                 }
               ],
               "labels": [
@@ -287,7 +268,7 @@
           "cases": [
             {
               "id": "LOGIN_006",
-              "title": "iOS demo device → Submit valid credentials → Home is legible and usable",
+              "title": "iOS sign-in",
               "priority": "P1",
               "source": "AC-L05 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -298,14 +279,12 @@
                 "Use the synthetic account login-user@example.test and its configured demo password."
               ],
               "steps": [
-                "Open the confirmed demo build on iOS.",
-                "Enter the registered email and correct password.",
-                "Select Sign in."
+                "Sign in on the supported iOS viewport."
               ],
               "expected": [
                 {
                   "kind": "normal",
-                  "text": "Home opens. The signed-in identifier and primary navigation appear without clipping on the demo viewport."
+                  "text": "Home opens; account ID and navigation are unclipped."
                 }
               ],
               "labels": [
@@ -318,7 +297,7 @@
             },
             {
               "id": "LOGIN_007",
-              "title": "Android demo device → Submit valid credentials → Home is legible and usable",
+              "title": "Android sign-in",
               "priority": "P1",
               "source": "AC-L05 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -329,14 +308,12 @@
                 "Use the synthetic account login-user@example.test and its configured demo password."
               ],
               "steps": [
-                "Open the confirmed demo build on Android.",
-                "Enter the registered email and correct password.",
-                "Select Sign in."
+                "Sign in on the supported Android viewport."
               ],
               "expected": [
                 {
                   "kind": "normal",
-                  "text": "Home opens. The signed-in identifier and primary navigation appear without clipping on the demo viewport."
+                  "text": "Home opens; account ID and navigation are unclipped."
                 }
               ],
               "labels": [
@@ -354,7 +331,7 @@
           "cases": [
             {
               "id": "LOGIN_008",
-              "title": "Network response exceeds five seconds → Submit sign-in → Timeout message",
+              "title": "Response exceeds 5 seconds",
               "priority": "P1",
               "source": "AC-L06 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -364,14 +341,12 @@
                 "Use the synthetic account login-user@example.test and its configured demo password."
               ],
               "steps": [
-                "Open the demo sign-in form.",
-                "In the authorized demo network fixture, hold the sign-in response beyond five seconds.",
-                "Enter the registered email and correct password, then select Sign in."
+                "Hold the response past 5 seconds; submit valid credentials."
               ],
               "expected": [
                 {
                   "kind": "error",
-                  "text": "At the demo timeout, the form shows \"Sign-in timed out\" and stays signed out."
+                  "text": "“Sign-in timed out”; account stays signed out."
                 }
               ],
               "labels": [
@@ -385,7 +360,7 @@
             },
             {
               "id": "LOGIN_009",
-              "title": "Device is offline → Submit sign-in → Offline error and no sign-in",
+              "title": "Offline sign-in",
               "priority": "P1",
               "source": "AC-L07 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -395,14 +370,12 @@
                 "Use the synthetic account login-user@example.test and its configured demo password."
               ],
               "steps": [
-                "Open the demo sign-in form.",
-                "Enable the demo offline profile.",
-                "Enter the registered email and correct password, then select Sign in."
+                "Go offline and submit valid credentials."
               ],
               "expected": [
                 {
                   "kind": "error",
-                  "text": "The form shows \"No connection\" and stays signed out."
+                  "text": "“No connection”; account stays signed out."
                 }
               ],
               "labels": [
@@ -415,7 +388,7 @@
             },
             {
               "id": "LOGIN_012",
-              "title": "Connectivity restored → Retry sign-in → Recovery policy awaiting clarification",
+              "title": "Connection restored",
               "priority": "P2",
               "source": "Q-01 · Fictional Sign-in contract, revision 1",
               "preconditions": [
@@ -425,12 +398,12 @@
                 "No runnable fixture is assigned until the behavior is confirmed."
               ],
               "steps": [
-                "Identify the affected offline form and network restoration event in the case outline."
+                "Restore connectivity on the offline sign-in form."
               ],
               "expected": [
                 {
                   "kind": "risk",
-                  "text": "Q-01: Should reconnection trigger automatic sign-in or wait for a new user submission?"
+                  "text": "Q-01: Retry automatically or wait for the user?"
                 }
               ],
               "labels": [

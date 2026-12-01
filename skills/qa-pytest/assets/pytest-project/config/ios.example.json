@@ -1,0 +1,15 @@
+{
+  "capabilities": {
+    "platformName": "iOS",
+    "appium:automationName": "XCUITest",
+    "appium:bundleId": "com.example.qaapp",
+    "appium:udid": "REPLACE_DEVICE_ID"
+  },
+  "scenario": {
+    "action_id": "qa-confirm",
+    "result_id": "qa-status",
+    "attribute": "label",
+    "before": "Ready",
+    "after": "Complete"
+  }
+}

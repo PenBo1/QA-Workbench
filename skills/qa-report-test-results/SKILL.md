@@ -5,6 +5,12 @@ description: Produce QA progress, completion, defect retest, release assessment,
 
 # QA · Write Test Reports
 
+Use [Allure reporting](../qa-allure-report/SKILL.md) to configure pytest collection or render an Allure HTML report. For a completion or release assessment, reconcile the Allure run with the inventory and approved criteria below.
+
+## Resolve the audience and denominator
+
+If builds or attempts disagree, ask which release scope, retry policy or cut-off owns the denominator. If the user supplies only designs, return design coverage and request run records before judging a pass rate. For a root-cause question use [failure diagnosis](../qa-diagnose-failure/SKILL.md). See [decision prompts](../qa-select-automation/references/interview.md).
+
 Use this skill to communicate the observed quality state and any pending decision. Read the [report templates](references/report-templates.md) and [reporting rules](references/reporting-and-release.md). Start with the type of decision, intended audience, scope and revision, candidate, environment, recording window and timezone, planned units, run records, defects and exit criteria. Use the approved project format where it exists.
 
 ## Select the report that answers the request
@@ -18,6 +24,10 @@ Use this skill to communicate the observed quality state and any pending decisio
 | Rollout and retrospective | Actual deployment/scope/window, probes, telemetry, defects and timeline | Observed rollout state and improvement actions with owner and verification |
 
 Confirm a disputed source, scope, or counting rule with the requester when the choice changes the conclusion. Deliver evidence-backed findings and identify which decision is held. For a design-only task, use a design or readiness report and show planned and missing run evidence.
+
+## Handoff from planning and execution
+
+Read the inventory, unresolved decisions, and evidence-bearing attempts for the chosen scope. A design-only handoff can support a coverage or readiness review. If the user asks for execution results and no run evidence exists, state the evidence gap and request the run records that would supply it. Preserve the original case, question, and attempt IDs when relaying gaps back to planning or execution.
 
 ## Reconcile the evidence and metrics
 

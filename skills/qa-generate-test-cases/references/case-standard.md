@@ -6,7 +6,7 @@ Use the project's identifiers and approved acceptance sources. Capture one rule 
 
 | Field | Acceptance criterion |
 | --- | --- |
-| ID, title, and priority | The ID is unique and stable. The title uses `scenario → action → observable result`. Priority reflects the project's risk or required run order. |
+| ID, title, and priority | The ID is unique and stable. The title names the distinguishing condition or intent. The adjacent steps and results supply the action and verdict. Priority reflects the project's risk or required run order. |
 | Initial state and data | A second tester can obtain the role, record, environment, and exact value. Reference fixture and mock IDs where applicable. |
 | Steps | Ordered actions name their target and any synchronization needed for a repeatable observation. |
 | Expected results | Each check describes the expected value, state, event, or approved text, as well as where and when to observe it. Include material side effects or retained state. |
@@ -16,6 +16,14 @@ Use the project's identifiers and approved acceptance sources. Capture one rule 
 Choose one primary verification objective. Several observations can prove the same objective, such as a documented rejection and retention of the previous value. An independent rule with distinct conditions or results deserves its own case. Parameterized cases need stable variant identifiers and a verdict for each variant when coverage depends on it.
 
 For example, “saved correctly” is too vague for a persistence rule. “After Step 2 closes Edit, reopen item `demo-01`. Quantity displays `3`” gives a checkable result. If a rule concerns a committed write, select an observation channel that reads the resulting state under the authorized scope. Waiting for the visible response addresses timing of the UI and may require a separate persistent-state check.
+
+## Reviewer questions for an executable verdict
+
+- Could an implementation that just shows “success” pass while saving the wrong record? If durability is promised, specify a fresh read and an expected business value.
+- Could floor, nearest and ceiling all produce the expected example? Pick two contrasting values or an interior fraction that reveals the mistaken calculation. For a billing rule, name the exact component affected. Show input units, the reference formula or approved example, and the expected line or balance. Compare the final observation independently of the display that produced the quote.
+- Could two testers seed different starting conditions? Include the object, initial state and exact relevant time or data. Freeze a test clock or record the authoritative instants when timing matters. Track an unavailable fixture separately from a missing product decision.
+- Could a case pass despite an unresolved product question? Keep discriminating variants provisional until answered. The trace checker reports links. A correct business assertion still needs review against its source.
+- For a negative or repeated operation, check retained state or duplicate effects when specified or supported by a documented invariant. Name speculative behavior as a proposed question. Preserve the requested case count and identify uncovered risks when the user limits the scope.
 
 ## Identifiers, priority, and status
 

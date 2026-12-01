@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA · UI Automation"
+  short_description: "Exercise user journeys in real browsers"
+  default_prompt: "Use $qa-workbench:qa-ui-automation to guide me through this journey, compare tools if my stack is open, and ask which one I prefer."

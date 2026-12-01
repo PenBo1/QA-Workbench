@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA · Allure Reports"
+  short_description: "Generate and verify Allure reports from pytest"
+  default_prompt: "Use $qa-workbench:qa-allure-report to generate an Allure report for this pytest run and verify its test results and attachments."

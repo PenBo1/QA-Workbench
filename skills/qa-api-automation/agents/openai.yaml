@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA · API Automation"
+  short_description: "Verify API contracts and persisted effects"
+  default_prompt: "Use $qa-workbench:qa-api-automation to verify this API contract and read back the saved business result."

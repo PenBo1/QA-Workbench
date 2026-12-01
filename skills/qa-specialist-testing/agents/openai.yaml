@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA · Specialist Testing"
+  short_description: "Select risk-driven coverage beyond the main flow"
+  default_prompt: "Use $qa-workbench:qa-specialist-testing to identify distinct change risks and design an executable charter for each."

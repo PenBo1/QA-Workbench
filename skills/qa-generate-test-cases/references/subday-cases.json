@@ -1,0 +1,206 @@
+{
+  "modules": [
+    {
+      "name": "Plan change: teaching suite",
+      "notes": "Fictional D-01 and D-02. No product runs.",
+      "scenarios": [
+        {
+          "name": "Active below one day",
+          "cases": [
+            {
+              "id": "DEMO-PKG-01",
+              "title": "Two hours remaining",
+              "priority": "P0",
+              "source": "Fictional D-01 and D-02 in subday-example.md.",
+              "preconditions": [
+                "Use an isolated eligible A account. Freeze server time at 2026-11-27 10:00 Asia/Shanghai.",
+                "Daily old-plan credit is 12.00."
+              ],
+              "data": [
+                "PKG-01 expires at 2026-11-27 12:00 Asia/Shanghai, 120 minutes after submission time."
+              ],
+              "steps": [
+                "Upgrade A to B. Reopen the account and its order."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "Current plan is B."
+                },
+                {
+                  "kind": "normal",
+                  "text": "Final old-plan credit is 12.00."
+                }
+              ],
+              "labels": [
+                "Distinguishes rounding and hourly proration"
+              ],
+              "cleanup": [
+                "Restore the account snapshot and test clock."
+              ]
+            },
+            {
+              "id": "DEMO-PKG-02",
+              "title": "One minute remaining",
+              "priority": "P0",
+              "source": "Fictional D-01 and D-02 in subday-example.md.",
+              "preconditions": [
+                "Use an isolated eligible A account. Freeze server time at 2026-11-27 10:00 Asia/Shanghai.",
+                "Daily old-plan credit is 12.00."
+              ],
+              "data": [
+                "PKG-02 expires at 2026-11-27 10:01 Asia/Shanghai, 1 minutes after submission time."
+              ],
+              "steps": [
+                "Upgrade A to B. Reopen the account and its order."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "Current plan is B."
+                },
+                {
+                  "kind": "normal",
+                  "text": "Final old-plan credit is 12.00."
+                }
+              ],
+              "labels": [
+                "Active lower boundary"
+              ],
+              "cleanup": [
+                "Restore the account snapshot and test clock."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "One-day boundary",
+          "cases": [
+            {
+              "id": "DEMO-PKG-03",
+              "title": "One minute below a day",
+              "priority": "P1",
+              "source": "Fictional D-01 and D-02 in subday-example.md.",
+              "preconditions": [
+                "Use an isolated eligible A account. Freeze server time at 2026-11-27 10:00 Asia/Shanghai.",
+                "Daily old-plan credit is 12.00."
+              ],
+              "data": [
+                "PKG-03 expires at 2026-11-28 09:59 Asia/Shanghai, 1439 minutes after submission time."
+              ],
+              "steps": [
+                "Upgrade A to B. Reopen the account and its order."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "Current plan is B."
+                },
+                {
+                  "kind": "normal",
+                  "text": "Final old-plan credit is 12.00."
+                }
+              ],
+              "labels": [
+                "Lower neighbor of one day"
+              ],
+              "cleanup": [
+                "Restore the account snapshot and test clock."
+              ]
+            },
+            {
+              "id": "DEMO-PKG-04",
+              "title": "Exactly one day",
+              "priority": "P1",
+              "source": "Fictional D-01 and D-02 in subday-example.md.",
+              "preconditions": [
+                "Use an isolated eligible A account. Freeze server time at 2026-11-27 10:00 Asia/Shanghai.",
+                "Daily old-plan credit is 12.00."
+              ],
+              "data": [
+                "PKG-04 expires at 2026-11-28 10:00 Asia/Shanghai, 1440 minutes after submission time."
+              ],
+              "steps": [
+                "Upgrade A to B. Reopen the account and its order."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "Current plan is B."
+                },
+                {
+                  "kind": "normal",
+                  "text": "Final old-plan credit is 12.00."
+                }
+              ],
+              "labels": [
+                "Exact one-day boundary"
+              ],
+              "cleanup": [
+                "Restore the account snapshot and test clock."
+              ]
+            },
+            {
+              "id": "DEMO-PKG-05",
+              "title": "One minute above a day",
+              "priority": "P1",
+              "source": "Fictional D-01 and D-02 in subday-example.md.",
+              "preconditions": [
+                "Use an isolated eligible A account. Freeze server time at 2026-11-27 10:00 Asia/Shanghai.",
+                "Daily old-plan credit is 12.00."
+              ],
+              "data": [
+                "PKG-05 expires at 2026-11-28 10:01 Asia/Shanghai, 1441 minutes after submission time."
+              ],
+              "steps": [
+                "Upgrade A to B. Reopen the account and its order."
+              ],
+              "expected": [
+                {
+                  "kind": "normal",
+                  "text": "Current plan is B."
+                },
+                {
+                  "kind": "normal",
+                  "text": "Final old-plan credit is 24.00."
+                }
+              ],
+              "labels": [
+                "Upper neighbor of one day"
+              ],
+              "cleanup": [
+                "Restore the account snapshot and test clock."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pending product decision",
+          "cases": [
+            {
+              "id": "DEMO-PKG-06",
+              "title": "At expiry",
+              "priority": "P1",
+              "source": "Q-03 in subday-example.md",
+              "data": [
+                "Server time and expiry both equal 2026-11-27 10:00 Asia/Shanghai."
+              ],
+              "steps": [
+                "Set submission time to the expiry instant."
+              ],
+              "expected": [
+                {
+                  "kind": "risk",
+                  "text": "Q-03: Does expiry still allow an upgrade?"
+                }
+              ],
+              "cleanup": [
+                "Restore the account snapshot and test clock."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

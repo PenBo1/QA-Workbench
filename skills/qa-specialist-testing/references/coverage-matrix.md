@@ -1,0 +1,18 @@
+# Coverage selection and execution
+
+| Change or risk | Test design | Pass/fail evidence |
+| --- | --- | --- |
+| Accessible interaction | Complete the affected flow by keyboard, inspect accessible names, focus and error announcements. Test supported zoom and reflow. Exercise a screen reader for representative workflows. | All required controls can be reached and operated; the announced state matches the action. Record assistive technology and version. A scan is partial evidence. |
+| Mobile and browsers | Test both sides of a significant breakpoint, rotation and a representative supported engine. Use a real device or named simulator for native behavior. | Controls remain visible and usable; state survives the specified transition. Record the device class and emulation limits. |
+| Internationalization | Seed long or right-to-left strings, locale-specific numeric formats and currency precision. Freeze the zone around a relevant date boundary. | Internal units, displayed local value, reading order and acceptance rule agree. |
+| Migration, upgrade, rollback | Snapshot old, null, current and boundary records. Upgrade, compare counts, IDs and totals, and test a supported older reader. Exercise recovery on disposable data. | Records reconcile, defaults and relationships match the approved mapping, restoration matches the required recovery point. |
+| Distributed resilience | In a controlled adapter delay a response or replay a documented business event. Capture correlation and terminal state. | Exactly the promised effects, within the permitted window. Record which dependency was substituted. |
+| Concurrency | Coordinate two authorized normal actions on a test record using explicit barriers and revision IDs. | Outcome follows the concurrency contract. Unknown precedence stays pending. |
+| Data quality and reconciliation | Trace the same order through permitted views, ledger and report. Include empty or historical data. | IDs, units, totals and terminal status reconcile after the documented delay. |
+| Privacy and role visibility | Use synthetic data and the supported role matrix. Review approved UI, exports, application logs and run artifacts. | Each role sees the expected fields; test evidence contains no unnecessary identifiers or credentials. |
+| Install, config or feature flag | Compare fresh and existing test accounts across supported flag states. Restart or perform a supported upgrade. | Defaults, saved preferences and feature visibility match the specified version. |
+| Observability and recovery | Trigger a documented ordinary dependency failure in a test adapter and capture its correlation ID. | Operator can find the failed action and useful diagnostic fields within the agreed time. |
+| Property-based testing | Choose an independent invariant, such as monotonic credit over positive whole minutes. Retain fixed endpoints and the minimized failing input. | All tested inputs satisfy the approved invariant. Keep a reproducible example and report the generation scope. |
+| Exploratory or UAT | Use a named customer role, realistic data and a bounded charter. Walk an end-to-end decision and compare the outcome with the acceptance owner. | Record observed coverage, issues, unresolved expectations and acceptance decisions with sources. |
+
+[W3C accessibility checks](https://www.w3.org/WAI/test-evaluate/preliminary/) · [Playwright device emulation](https://playwright.dev/python/docs/emulation) · [Hypothesis quickstart](https://hypothesis.readthedocs.io/en/latest/quickstart.html) · [ISTQB CTFL](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf)

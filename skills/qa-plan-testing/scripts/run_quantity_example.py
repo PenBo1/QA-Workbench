@@ -30,6 +30,7 @@ def run_point(fixture, point):
         "initial_quantity": fixture["initial_record"]["quantity"],
         "input": fixture["input"],
     }
+    # An unresolved oracle is blocked before the demo model is invoked.
     if point["status"] == "pending":
         return {**row, "status": "blocked", "reason": point["question"]}
 
@@ -58,9 +59,10 @@ def load_yaml_selection(path, fixtures):
 
     plan = validate_plan(read_plan(REFERENCES / "cases.json"))
     approved = {case["id"]: case for case in case_records(plan)}
+    if any(len(fixture["case_ids"]) != 1 for fixture in fixtures.values()):
+        raise ValueError("Expected one approved case per demo fixture")
     by_id = {fixture["case_ids"][0]: point_id for point_id, fixture in fixtures.items()}
-    if (len(by_id) != len(fixtures) or any(len(fixture["case_ids"]) != 1 for fixture in fixtures.values())
-            or set(by_id) != set(approved)):
+    if len(by_id) != len(fixtures) or set(by_id) != set(approved):
         raise ValueError("The demo case-to-fixture mapping is inconsistent")
     try:
         document = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
@@ -69,10 +71,14 @@ def load_yaml_selection(path, fixtures):
     if (not isinstance(document, dict) or set(document) != {"schema", "cases"}
             or document["schema"] != SCHEMA or not isinstance(document["cases"], list) or not document["cases"]):
         raise ValueError(f"Expected schema {SCHEMA!r} with a nonempty cases list")
+    # Accept an exact previously approved export after the display-copy revision.
+    # Comparing whole records still rejects altered steps, data or expected outcomes.
+    previous = validate_plan(read_plan(REFERENCES / "cases-v1.json"))
+    previous_by_id = {case["id"]: case for case in case_records(previous)}
     selection, seen = [], set()
     for case in document["cases"]:
         case_id = case.get("id") if isinstance(case, dict) else None
-        if not isinstance(case_id, str) or case_id not in approved or case != approved[case_id]:
+        if not isinstance(case_id, str) or case_id not in approved or case not in (approved[case_id], previous_by_id.get(case_id)):
             raise ValueError(f"YAML case {case_id!r} differs from the approved demo case or has no demo adapter")
         if case_id in seen:
             raise ValueError(f"Duplicate demo case in YAML: {case_id}")

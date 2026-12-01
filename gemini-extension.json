@@ -1,0 +1,6 @@
+{
+  "name": "qa-workbench",
+  "version": "4.2.1",
+  "description": "Plan QA coverage, confirm tester tool choices, design cases, automate checks, diagnose failures, file reproducible defects, and produce QA and Allure reports.",
+  "contextFileName": "AGENT-GUIDE.md"
+}

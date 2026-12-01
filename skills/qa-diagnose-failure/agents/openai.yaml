@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA · Diagnose Failure"
+  short_description: "Triage failing attempts and choose the next observation"
+  default_prompt: "Use $qa-workbench:qa-diagnose-failure to locate the first divergence in this trace and identify what to verify next."

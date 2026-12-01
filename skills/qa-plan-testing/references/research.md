@@ -10,7 +10,7 @@
 | [NIST SP 800-142, Practical Combinatorial Testing](https://csrc.nist.gov/pubs/sp/800/142/final) | Constrained input combinations and explicit interaction coverage. Keep risk-critical cases in the plan. |
 | [NASA Software Test Procedures](https://swehb.nasa.gov/display/SWEHBVD/5.10+-+Software+Test+Procedures) | Relate requirements to step-by-step procedures, prerequisites, expected results and acceptance evidence. |
 
-QA Workbench defines its own document fields, case IDs, four-level Xmind structure, and marker conventions. Use the standard and edition named in the project for any compliance claim.
+QA Workbench defines its own document fields, case IDs, Xmind content and visual review guidance, and marker conventions. Use the standard and edition named in the project for any compliance claim.
 
 ## Public automation and Skill practices
 

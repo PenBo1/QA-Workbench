@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qa-engineering-suite"
+version = "0.1.0"
+description = "Cross-platform QA automation project"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8.4,<10", "pytest-cov>=6,<8"]
+web = ["pytest-playwright>=0.7,<1"]
+native = ["Appium-Python-Client>=5,<6"]
+allure = ["allure-pytest>=2.16.2,<3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.4"
+addopts = "-ra --strict-config --strict-markers --import-mode=importlib"
+testpaths = ["tests/unit", "tests/api", "tests/integration"]
+xfail_strict = true
+markers = [
+    "unit: isolated rule or adapter check",
+    "api: HTTP contract and validation",
+    "integration: client and service working together",
+    "web: browser UI on desktop or emulated mobile",
+    "native: Appium session on an application host",
+    "smoke: representative fast journey",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["qa_suite"]
+
+[tool.coverage.report]
+show_missing = true

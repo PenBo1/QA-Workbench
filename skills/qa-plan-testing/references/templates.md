@@ -65,7 +65,7 @@ Assign one row per selected coverage unit. Identify exclusions and pending quest
 ## Case, fixture, and mock
 
 ```markdown
-### [MODULE_001] [Scenario → Action → Observable result]
+### [MODULE_001] [Distinctive condition]
 
 - Rules and test points: [IDs and baseline]
 - Priority and tags: [P0/P1/P2, platform/type/technique]

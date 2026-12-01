@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA · Select Automation"
+  short_description: "Compare feasible stacks and confirm the tester's choice"
+  default_prompt: "Use $qa-workbench:qa-select-automation to compare the viable runners and ask which one to implement."
